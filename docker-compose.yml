@@ -1,0 +1,13 @@
+version: "3.8"
+
+services:
+  kyberna-bot:
+    build: .
+    container_name: kyberna-rozvrh-bot
+    restart: unless-stopped
+    environment:
+      - DISCORD_WEBHOOK_URL=${DISCORD_WEBHOOK_URL}
+      - TARGET_CLASS=I2
+      - CHECK_INTERVAL=300
+    volumes:
+      - ./data:/app/data
